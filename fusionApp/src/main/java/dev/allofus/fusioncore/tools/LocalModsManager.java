@@ -6,6 +6,8 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.OpenableColumns;
 
+import dev.allofus.fusioncore.BuildConfig;
+
 import java.io.*;
 import java.security.MessageDigest;
 import java.util.*;
