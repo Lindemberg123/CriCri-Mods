@@ -21,6 +21,12 @@ What this fork changes:
 - A home screen with one PLAY button, the mods list (icon, author, version, what each one does), the Google login
   through the official Innersloth accounts page, and a home-screen shortcut "Among Us (mod)".
 
+## IA Detective (source in progress)
+
+The independent plugin source is in `embutidos/CriCriIADetective`. The launcher now has a Groq settings entry: it stores the API key encrypted with Android Keystore and passes the key/model to the game process only at launch. The model identifier is editable (default: `openai/gpt-oss-20b`).
+
+**Important:** this first source integration is not yet a distributable/compiled DLL and is not listed in `assets/mods/mods.json`. Chat/reunion hooks and the complete detective notebook, player attribution, per-meeting evidence history and suspicion scoring still require validation against the exact Among Us interop generated on-device. Do not treat its analysis as a working in-game feature until that validation and DLL packaging are completed.
+
 ## The mods
 
 | Mod | Source | What it does |
