@@ -961,7 +961,10 @@ namespace CriCriMods.Menu
                     }
                     continue;
                 }
-                if (_cobre && _visivel) Desligar(el);
+                // Never disable controls created outside the main-menu hierarchy. The previous broad
+                // scan also switched off colliders from unrelated screens (including lobby/leave/back
+                // controls) when those objects shared the menu camera depth.
+                if (_cobre && _visivel && t.IsChildOf(Menu.transform)) Desligar(el);
             }
         }
 
