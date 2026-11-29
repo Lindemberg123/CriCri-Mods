@@ -7,6 +7,22 @@
     <string name="jogo_pronto">Pronto pra jogar</string>
     <string name="jogo_nao_conferido">Um mod ainda não foi conferido</string>
     <string name="mods_title">Mods</string>
+    <string name="local_mods_button">Gerenciar DLLs locais</string>
+    <string name="local_mods_title">DLLs locais</string>
+    <string name="local_mods_warning">DLLs executam código dentro do Among Us. Importe somente arquivos de fontes confiáveis e compatíveis com a versão do jogo. Arquivos incompatíveis podem causar travamentos.</string>
+    <string name="local_mods_warning_title">Atenção antes de importar</string>
+    <string name="local_mods_import">Importar várias DLLs</string>
+    <string name="local_mods_continue">Continuar</string>
+    <string name="local_mods_back">Voltar</string>
+    <string name="local_mods_empty">Nenhuma DLL local importada.</string>
+    <string name="local_mods_enabled">Ativa</string>
+    <string name="local_mods_disabled">Desativada</string>
+    <string name="local_mods_delete">Excluir</string>
+    <string name="local_mods_delete_title">Excluir DLL?</string>
+    <string name="local_mods_delete_message">%1$s será removida da pasta de plugins.</string>
+    <string name="local_mods_error">Não foi possível concluir</string>
+    <string name="local_mods_imported">%1$d DLL(s) importada(s).</string>
+    <string name="local_mods_import_errors">Alguns arquivos não foram importados</string>
     <string name="mod_autor_format">%1$s · v%2$s</string>
     <string name="autor_do_app" translatable="false">Kaiodev</string>
     <string name="mod_sempre_ligado">Sempre ligado</string>

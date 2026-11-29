@@ -72,6 +72,7 @@ public class SelectorActivity extends AppCompatActivity {
 
         findViewById(R.id.play_button).setOnClickListener(v -> jogar());
         findViewById(R.id.install_game_button).setOnClickListener(v -> openGameStorePage());
+        findViewById(R.id.local_mods_button).setOnClickListener(v -> startActivity(new Intent(this, LocalModsActivity.class)));
         findViewById(R.id.about_button).setOnClickListener(v -> showAbout());
         findViewById(R.id.about_link).setOnClickListener(v -> showAbout());
         findViewById(R.id.tutorial_link).setOnClickListener(v -> mostrarGuia());
@@ -186,6 +187,7 @@ public class SelectorActivity extends AppCompatActivity {
         }
         // without the game, the one action becomes installing it: no account, no shortcut and no guide to offer yet
         findViewById(R.id.play_button).setVisibility(game != null ? View.VISIBLE : View.GONE);
+        findViewById(R.id.local_mods_button).setVisibility(game != null ? View.VISIBLE : View.GONE);
         // the shortcut button is there only while there is something to do: it leaves once the shortcut is on the home screen
         findViewById(R.id.atalho_button).setVisibility(
                 game != null && Atalho.suportado(this) && !atalhoNaTelaInicial() ? View.VISIBLE : View.GONE);

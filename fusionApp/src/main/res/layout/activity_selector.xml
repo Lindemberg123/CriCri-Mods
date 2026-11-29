@@ -293,6 +293,16 @@
                 android:layout_marginTop="2dp"
                 android:orientation="vertical" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/local_mods_button"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="64dp"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="@string/local_mods_button" />
+
             <View
                 android:layout_width="match_parent"
                 android:layout_height="0dp"

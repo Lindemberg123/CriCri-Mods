@@ -786,6 +786,8 @@ public class BootstrapActivity extends AppCompatActivity {
             Abertura.etapa(Abertura.MODS);
             setPhaseStatus(getString(R.string.bootstrap_status_installing_mods));
             java.util.Set<String> oficiais = ModsManager.install(appContext, bepInExDir);
+            // Keep explicitly imported DLLs only while their bytes match the SHA-256 pinned at import time.
+            oficiais.addAll(dev.allofus.fusioncore.tools.LocalModsManager.verifiedPluginNames(appContext, bepInExDir));
             Abertura.etapa(Abertura.SEGURANCA);
             if (!dev.allofus.fusioncore.tools.Integridade.conferir(appContext, bepInExDir, oficiais, targetPackage)) {
                 throw new Falha(FALHA_ESTRANHOS, "Arquivos nao oficiais na pasta de mods que nao deu para remover", null, true);

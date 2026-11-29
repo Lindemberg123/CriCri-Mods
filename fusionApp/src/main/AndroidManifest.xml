@@ -114,6 +114,8 @@
         android:hardwareAccelerated="true"
         android:launchMode="singleTask"
         android:exported="false" />
+    <activity android:name="dev.allofus.fusioncore.LocalModsActivity"
+        android:theme="@style/Theme.CriCriMods" android:exported="false" />
     <service
         android:name="dev.allofus.fusioncore.tools.ExportarVideoService"
         android:foregroundServiceType="mediaProjection"
