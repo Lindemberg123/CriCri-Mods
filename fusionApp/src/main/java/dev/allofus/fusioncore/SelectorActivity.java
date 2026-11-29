@@ -40,6 +40,7 @@ import dev.allofus.fusioncore.tools.ChaveBr;
 import dev.allofus.fusioncore.tools.Conta;
 import dev.allofus.fusioncore.tools.CrashDetector;
 import dev.allofus.fusioncore.tools.GlobalMetadata;
+import dev.allofus.fusioncore.tools.GroqConfig;
 import dev.allofus.fusioncore.tools.Guia;
 import dev.allofus.fusioncore.tools.ModsManager;
 import dev.allofus.fusioncore.tools.ModsRemotos;
@@ -626,10 +627,51 @@ public class SelectorActivity extends AppCompatActivity {
             list.addView(row);
         }
         emBreve(list, inflater);
+        MaterialButton groq = new MaterialButton(this);
+        groq.setText("Configurar IA Detective · Groq");
+        groq.setOnClickListener(v -> configurarGroq());
+        list.addView(groq);
     }
 
     // CriCri, 11/11: "eu nao quero liberar nada da oficina ainda, é pra ficar em breve ela". Only a card: no switch, no download, nothing of
     // the Oficina inside the app.
+
+    private void configurarGroq() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(20);
+        box.setPadding(pad, dp(8), pad, 0);
+        android.widget.EditText key = new android.widget.EditText(this);
+        key.setSingleLine(true);
+        key.setHint("Groq API Key (gsk_...)");
+        key.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        key.setText(GroqConfig.temChave(this) ? "CHAVE JÁ SALVA" : "");
+        android.widget.EditText model = new android.widget.EditText(this);
+        model.setSingleLine(true);
+        model.setHint("ID do modelo Groq");
+        model.setText(GroqConfig.modelo(this));
+        box.addView(key);
+        box.addView(model);
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle("IA Detective · Groq")
+            .setMessage("A chave é criptografada neste aparelho. Modelo padrão: openai/gpt-oss-20b.")
+            .setView(box)
+            .setNegativeButton("Cancelar", null)
+            .setNeutralButton("Apagar chave", (d, w) -> { GroqConfig.apagar(this); Toast.makeText(this, "Chave removida", Toast.LENGTH_SHORT).show(); })
+            .setPositiveButton("Salvar", (d, w) -> {
+                try {
+                    String k = key.getText().toString().trim();
+                    String m = model.getText().toString().trim();
+                    if (!k.isEmpty() && !k.equals("CHAVE JÁ SALVA")) GroqConfig.salvar(this, k);
+                    if (!m.isEmpty()) GroqConfig.salvarModelo(this, m);
+                    Toast.makeText(this, "Configuração Groq salva", Toast.LENGTH_SHORT).show();
+                } catch (Exception e) {
+                    Toast.makeText(this, "Não foi possível salvar. Confira a chave e o modelo.", Toast.LENGTH_LONG).show();
+                    Log.w(TAG, "falha ao salvar Groq: " + e.getClass().getSimpleName());
+                }
+            }).show();
+    }
+
     private void emBreve(LinearLayout list, LayoutInflater inflater) {
         View row = inflater.inflate(R.layout.item_mod, list, false);
         ((ImageView) row.findViewById(R.id.mod_icone)).setImageResource(R.drawable.ic_mod_padrao);
