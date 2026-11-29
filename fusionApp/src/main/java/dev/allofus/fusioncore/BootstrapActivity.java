@@ -796,6 +796,7 @@ public class BootstrapActivity extends AppCompatActivity {
             Otimizacoes.prepararJogo(appContext, getWindowManager().getDefaultDisplay(), bepInExDir);
             Conta.prepararJogo(appContext);
             dev.allofus.fusioncore.tools.ChaveBr.prepararJogo(appContext);
+            dev.allofus.fusioncore.tools.GroqConfig.prepararJogo(appContext);
         } //we do something else
         else{
             dotnetDir = new File(getRuntimeDir(appContext), "mono");
